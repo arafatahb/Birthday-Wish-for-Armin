@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Armin 🎂</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #5f2c82, #9b59b6);
+    overflow: hidden;
+    color: white;
+    text-align: center;
+}
+
+.page {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    animation: fadeIn 1s ease;
+}
+
+.active {
+    display: flex;
+}
+
+h1 {
+    font-size: 3rem;
+    margin: 20px;
+}
+
+p {
+    max-width: 80%;
+    font-size: 1.3rem;
+}
+
+button {
+    margin-top: 30px;
+    padding: 12px 25px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 30px;
+    background: #fff;
+    color: #5f2c82;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ddd;
+}
+
+/* Balloons */
+.balloon {
+    position: absolute;
+    bottom: -150px;
+    width: 50px;
+    height: 70px;
+    background: pink;
+    border-radius: 50%;
+    animation: float 6s infinite;
+}
+
+@keyframes float {
+    0% {transform: translateY(0);}
+    100% {transform: translateY(-110vh);}
+}
+
+/* Cake */
+.cake {
+    width: 200px;
+    height: 150px;
+    background: pink;
+    border-radius: 10px;
+    position: relative;
+    cursor: pointer;
+}
+
+.cake:before {
+    content: "🎀 Happy Birthday Armin 🎀";
+    position: absolute;
+    top: -40px;
+    width: 100%;
+    font-size: 1rem;
+}
+
+.candle {
+    width: 10px;
+    height: 30px;
+    background: yellow;
+    position: absolute;
+    top: -30px;
+}
+
+.flame {
+    width: 10px;
+    height: 10px;
+    background: orange;
+    border-radius: 50%;
+    position: absolute;
+    top: -10px;
+    animation: flicker 0.3s infinite alternate;
+}
+
+@keyframes flicker {
+    from {transform: scale(1);}
+    to {transform: scale(1.3);}
+}
+
+.cut {
+    background: linear-gradient(to right, pink 50%, white 50%);
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Balloons -->
+<div class="balloon" style="left:10%; animation-delay:0s;"></div>
+<div class="balloon" style="left:30%; animation-delay:2s;"></div>
+<div class="balloon" style="left:50%; animation-delay:4s;"></div>
+<div class="balloon" style="left:70%; animation-delay:1s;"></div>
+
+<!-- Pages -->
+<div class="page active" id="page0">
+    <h1>🎂 Happy Birthday Armin 🎂</h1>
+    <button onclick="nextPage()">Next</button>
+</div>
+
+<div class="page" id="page1">
+    <p>Wishing you the happiest of birthdays, Armin! May your day be overflowing with as much joy, laughter, and love as you bring into the world. You deserve a celebration that’s as bright and wonderful as you are. ✨</p>
+    <button onclick="nextPage()">Next</button>
+</div>
+
+<div class="page" id="page2">
+    <p>🥂 To Our Friendship <br><br>
+    Looking back, I’m so grateful for every memory we’ve built together. You aren't just a best friend; you’re a part of my story that I’ll always cherish. Thank you for being the person I could always count on through every high and low. ♾️</p>
+    <button onclick="nextPage()">Next</button>
+</div>
+
+<div class="page" id="page3">
+    <p>🌸 Your Beauty <br><br>
+    You truly possess a radiance that is rare, both inside and out. Your smile has a way of lighting up everything around you, and your kind soul makes you even more stunning. Never forget how much beauty you bring into this world just by being yourself. 🌟</p>
+    <button onclick="nextPage()">Next</button>
+</div>
+
+<div class="page" id="page4">
+    <p>As you start this new chapter, I’m sending all the luck in the world your way. May every dream you’ve been chasing finally catch up to you, and may success follow you in everything you do. The world is yours for the taking! 🌈</p>
+    <button onclick="nextPage()">Next</button>
+</div>
+
+<div class="page" id="page5">
+    <p>Above all, I wish you a life full of strength, peace, and vibrant health. May you always feel energized and happy, with a heart that stays light and a spirit that remains unbreakable. Take care of yourself always. 💖</p>
+    <button onclick="nextPage()">Next</button>
+</div>
+
+<div class="page" id="page6">
+    <p>Enjoy every single second of your special day, Armin! Soak up all the love and treats, because you truly deserve it all. Sending you a huge hug and the warmest wishes as I say goodbye for now. Have the best one! 🎈✨</p>
+    <button onclick="nextPage()">Next</button>
+</div>
+
+<!-- Cake Page -->
+<div class="page" id="page7">
+    <h1>🎂 Cut the Cake 🎂</h1>
+    <div class="cake" onclick="cutCake(this)">
+        <div class="candle" style="left:30px;">
+            <div class="flame"></div>
+        </div>
+        <div class="candle" style="left:90px;">
+            <div class="flame"></div>
+        </div>
+        <div class="candle" style="left:150px;">
+            <div class="flame"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Music -->
+<audio id="music" src="https://www2.cs.uic.edu/~i101/SoundFiles/HappyBirthday.mid"></audio>
+
+<script>
+let currentPage = 0;
+
+function nextPage() {
+    document.getElementById("page" + currentPage).classList.remove("active");
+    currentPage++;
+    document.getElementById("page" + currentPage).classList.add("active");
+
+    if(currentPage === 7){
+        document.getElementById("music").play();
+    }
+}
+
+function cutCake(cake){
+    cake.classList.add("cut");
+}
+</script>
+
+</body>
+</html>
